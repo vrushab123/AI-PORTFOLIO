@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VRUSHAB — AI Visuals Creative Specialist</title>
+  <meta name="description" content="VRUSHAB — AI Visuals Creative Specialist. Crafting realities with AI. Generative art, cinematic AI video, surreal worlds.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <p class="loader-name">VRUSHAB</p>
+      <p class="loader-sub">AI VISUALS CREATIVE SPECIALIST</p>
+      <div class="loader-bar-track"><div class="loader-bar" id="loader-bar"></div></div>
+      <p class="loader-pct" id="loader-pct">0%</p>
+    </div>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- 3D Canvas (fixed behind everything) -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">VRUSHAB</div>
+    <div class="nav-links">
+      <a href="#hero" id="nav-home">Home</a>
+      <a href="#about" id="nav-about">About</a>
+      <a href="#work" id="nav-work">Work</a>
+      <a href="#contact" id="nav-contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <div class="hero-content">
+      <p class="hero-label">VRUSHAB &nbsp;·&nbsp; AI VISUALS CREATIVE SPECIALIST</p>
+      <h1 class="hero-h1">
+        <div class="line-mask"><span class="anim-line" id="hl1">CRAFTING</span></div>
+        <div class="line-mask"><span class="anim-line" id="hl2">REALITIES</span></div>
+        <div class="line-mask"><span class="anim-line" id="hl3">WITH AI</span></div>
+      </h1>
+      <p class="hero-sub" id="hero-sub">Generative art &nbsp;·&nbsp; Cinematic AI Video &nbsp;·&nbsp; Surreal Worlds</p>
+      <a href="#work" class="cta-btn" id="cta-btn">EXPLORE WORK</a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT (Horizontal Scroll) ========== -->
+  <section id="about">
+    <div class="h-scroll-wrap" id="h-scroll-wrap">
+      <!-- Panel 1 -->
+      <div class="h-panel panel-artist">
+        <video class="panel-bg-video" src="ASSETS/34b44b63-9732-42a4-9f3e-3ccb7c1dcb21.mp4" autoplay muted loop playsinline></video>
+        <div class="panel-veil"></div>
+        <div class="panel-body">
+          <blockquote class="big-quote">"I don't generate<br>images. I sculpt<br>dimensions."</blockquote>
+          <p class="panel-attr">— VRUSHAB</p>
+        </div>
+      </div>
+      <!-- Panel 2 -->
+      <div class="h-panel panel-process">
+        <div class="panel-body process-body">
+          <p class="panel-eyebrow">THE PROCESS</p>
+          <div class="steps">
+            <div class="step">
+              <span class="step-n">01</span>
+              <h3 class="step-title">CONCEPT</h3>
+              <p class="step-desc">A spark from nothingness</p>
+            </div>
+            <div class="step">
+              <span class="step-n">02</span>
+              <h3 class="step-title">GENERATE</h3>
+              <p class="step-desc">AI as the paintbrush</p>
+            </div>
+            <div class="step">
+              <span class="step-n">03</span>
+              <h3 class="step-title">REFINE</h3>
+              <p class="step-desc">Until it breathes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Panel 3 -->
+      <div class="h-panel panel-philosophy">
+        <div class="panel-body philosophy-body">
+          <svg class="geo-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="100,10 190,55 190,145 100,190 10,145 10,55" stroke="#00FFD1" stroke-width="1.5" fill="none" class="svg-path"/>
+            <line x1="100" y1="10" x2="100" y2="190" stroke="#00FFD1" stroke-width="0.8" opacity="0.4" class="svg-path"/>
+            <line x1="10" y1="55" x2="190" y2="145" stroke="#00FFD1" stroke-width="0.8" opacity="0.4" class="svg-path"/>
+            <line x1="190" y1="55" x2="10" y2="145" stroke="#00FFD1" stroke-width="0.8" opacity="0.4" class="svg-path"/>
+          </svg>
+          <p class="panel-eyebrow">PHILOSOPHY</p>
+          <!-- 🔴 EDIT THIS — Your creative philosophy -->
+          <p class="phil-text">My process merges algorithmic unpredictability with curated artistic intent. I train models to hallucinate new architectures, impossible landscapes, and cinematic sequences that push the boundaries of visual storytelling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY ========== -->
+  <section id="work">
+    <div class="section-head">
+      <p class="section-eyebrow">SELECTED WORKS</p>
+      <h2 class="section-title">ALL WORKS</h2>
+      <div class="section-rule"></div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="video">VIDEO</button>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ========== FEATURED REEL ========== -->
+  <section id="reel">
+    <div class="reel-inner" id="reel-inner">
+      <video id="reel-video" autoplay muted loop playsinline></video>
+      <div class="reel-veil"></div>
+    </div>
+    <div class="reel-text">FEATURED REEL</div>
+  </section>
+
+  <!-- ========== SKILLS MARQUEE ========== -->
+  <section id="skills">
+    <div class="marquee-row">
+      <div class="marquee-track marquee-fwd">
+        <span>Midjourney</span><span class="sep">·</span>
+        <span>Runway ML</span><span class="sep">·</span>
+        <span>Sora</span><span class="sep">·</span>
+        <span>ComfyUI</span><span class="sep">·</span>
+        <span>Stable Diffusion</span><span class="sep">·</span>
+        <span>Kling AI</span><span class="sep">·</span>
+        <span>Pika Labs</span><span class="sep">·</span>
+        <span>Adobe Firefly</span><span class="sep">·</span>
+        <span>Topaz AI</span><span class="sep">·</span>
+        <span>Magnific AI</span><span class="sep">·</span>
+        <span>Luma AI</span><span class="sep">·</span>
+        <span>Krea AI</span><span class="sep">·</span>
+        <!-- Duplicate for seamless loop -->
+        <span>Midjourney</span><span class="sep">·</span>
+        <span>Runway ML</span><span class="sep">·</span>
+        <span>Sora</span><span class="sep">·</span>
+        <span>ComfyUI</span><span class="sep">·</span>
+        <span>Stable Diffusion</span><span class="sep">·</span>
+        <span>Kling AI</span><span class="sep">·</span>
+        <span>Pika Labs</span><span class="sep">·</span>
+        <span>Adobe Firefly</span><span class="sep">·</span>
+        <span>Topaz AI</span><span class="sep">·</span>
+        <span>Magnific AI</span><span class="sep">·</span>
+        <span>Luma AI</span><span class="sep">·</span>
+        <span>Krea AI</span><span class="sep">·</span>
+      </div>
+    </div>
+    <div class="marquee-row">
+      <div class="marquee-track marquee-rev">
+        <span>Houdini</span><span class="sep">·</span>
+        <span>Unreal Engine</span><span class="sep">·</span>
+        <span>Blender</span><span class="sep">·</span>
+        <span>After Effects</span><span class="sep">·</span>
+        <span>Cinema 4D</span><span class="sep">·</span>
+        <span>DaVinci Resolve</span><span class="sep">·</span>
+        <span>Nuke</span><span class="sep">·</span>
+        <span>TouchDesigner</span><span class="sep">·</span>
+        <!-- Duplicate -->
+        <span>Houdini</span><span class="sep">·</span>
+        <span>Unreal Engine</span><span class="sep">·</span>
+        <span>Blender</span><span class="sep">·</span>
+        <span>After Effects</span><span class="sep">·</span>
+        <span>Cinema 4D</span><span class="sep">·</span>
+        <span>DaVinci Resolve</span><span class="sep">·</span>
+        <span>Nuke</span><span class="sep">·</span>
+        <span>TouchDesigner</span><span class="sep">·</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="contact-inner">
+      <h2 class="contact-h2">LET'S BUILD<br>SOMETHING<br>IMPOSSIBLE</h2>
+      <div class="contact-details">
+        <a href="mailto:singadiavrushab@gmail.com" class="contact-item">
+          <span class="contact-icon">✉</span>
+          <span class="contact-text">singadiavrushab@gmail.com</span>
+        </a>
+        <a href="tel:+918369326493" class="contact-item">
+          <span class="contact-icon">☎</span>
+          <span class="contact-text">+91 83693 26493</span>
+        </a>
+      </div>
+      <p class="copy">© 2026 VRUSHAB. All rights reserved.</p>
+    </div>
+  </section>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-backdrop" id="lb-backdrop"></div>
+    <button class="lb-close" id="lb-close">✕</button>
+    <button class="lb-arrow lb-prev" id="lb-prev">&#8592;</button>
+    <button class="lb-arrow lb-next" id="lb-next">&#8594;</button>
+    <div class="lb-media" id="lb-media"></div>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
