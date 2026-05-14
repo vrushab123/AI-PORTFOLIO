@@ -902,3 +902,272 @@ button { background: none; border: none; color: inherit; }
   text-align: center;
   white-space: nowrap;
 }
+
+/* ==================== HAMBURGER MENU ==================== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  z-index: 1001;
+  flex-shrink: 0;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 1.5px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.35s var(--ease-out), opacity 0.3s;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ==================== MOBILE RESPONSIVE ==================== */
+@media (max-width: 768px) {
+
+  /* -- Hide custom cursor on touch -- */
+  .cursor-dot,
+  .cursor-ring { display: none !important; }
+
+  /* -- Navbar -- */
+  .navbar {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .navbar.scrolled {
+    padding: 0.9rem 1.5rem;
+  }
+
+  .nav-logo {
+    font-size: 1.3rem;
+  }
+
+  /* Hide desktop links; show hamburger */
+  .nav-links {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(5,5,5,0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    z-index: 1000;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 1.8rem;
+    font-family: var(--f-display);
+    letter-spacing: 0.2em;
+    color: var(--text);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  /* -- Hero -- */
+  #hero {
+    padding: 7rem 1.5rem 4rem;
+    min-height: 100svh;
+  }
+
+  .hero-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-h1 {
+    font-size: clamp(4rem, 18vw, 7rem);
+    line-height: 0.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-btn {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+
+  .hero-scroll-hint {
+    display: none;
+  }
+
+  /* -- About Section — vertical stack on mobile -- */
+  #about {
+    height: auto;
+    overflow: visible;
+  }
+
+  .h-scroll-wrap {
+    width: 100%;
+    flex-direction: column;
+    height: auto;
+    transform: none !important; /* override GSAP */
+  }
+
+  .h-panel {
+    width: 100%;
+    height: auto;
+    min-height: 100svh;
+    padding: 5rem 1.5rem 3rem;
+    flex-shrink: 1;
+  }
+
+  .big-quote {
+    font-size: clamp(1.8rem, 7vw, 3rem);
+    text-align: center;
+  }
+
+  .panel-attr {
+    text-align: center;
+  }
+
+  .step-n {
+    left: -1.5rem;
+    font-size: 3rem;
+  }
+
+  .step-title {
+    font-size: 1.8rem;
+  }
+
+  .phil-text {
+    font-size: 1rem;
+  }
+
+  /* -- Gallery -- */
+  #work {
+    padding: 5rem 1rem 3rem;
+  }
+
+  .gallery-grid {
+    columns: 1;
+    column-gap: 0;
+  }
+
+  .g-item {
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    /* Disable 3D tilt transform on mobile */
+    transform: none !important;
+  }
+
+  /* Always show overlay on mobile (no hover) */
+  .g-overlay {
+    opacity: 1;
+    background: linear-gradient(to top, rgba(5,5,5,0.8) 0%, transparent 50%);
+  }
+
+  .g-play-icon {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* -- Reel -- */
+  .reel-text {
+    font-size: clamp(2.5rem, 13vw, 6rem);
+    text-align: center;
+  }
+
+  /* -- Skills Marquee -- */
+  #skills {
+    padding: 3rem 0;
+  }
+
+  .marquee-track span {
+    font-size: 2rem;
+    padding: 0 1rem;
+  }
+
+  /* -- Contact -- */
+  #contact {
+    padding: 4rem 1.5rem 3rem;
+    min-height: 80svh;
+  }
+
+  .contact-h2 {
+    font-size: clamp(2.8rem, 12vw, 5rem);
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-item {
+    min-width: unset;
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  .contact-text {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    word-break: break-all;
+  }
+
+  /* -- Lightbox -- */
+  .lb-close {
+    top: 1rem;
+    right: 1rem;
+    width: 38px;
+    height: 38px;
+    font-size: 1.2rem;
+  }
+
+  .lb-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .lb-prev { left: 0.5rem; }
+  .lb-next { right: 0.5rem; }
+
+  .lb-media video,
+  .lb-media img {
+    max-width: 95vw;
+    max-height: 75vh;
+  }
+
+  .lb-caption {
+    font-size: 0.75rem;
+    bottom: 0.8rem;
+    white-space: normal;
+    text-align: center;
+    width: 90%;
+  }
+
+  /* -- Loader -- */
+  .loader-name {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+  }
+
+  .loader-bar-track {
+    width: 220px;
+  }
+}
+
+/* Extra small (< 400px) */
+@media (max-width: 400px) {
+  .hero-h1 { font-size: clamp(3.2rem, 20vw, 5rem); }
+  .contact-h2 { font-size: clamp(2.2rem, 14vw, 4rem); }
+  .contact-text { font-size: 0.82rem; }
+}
+

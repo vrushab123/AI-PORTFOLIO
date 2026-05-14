@@ -121,33 +121,51 @@ window.addEventListener('scroll', () => {
 
 // ==================== NAVBAR ====================
 (function initNav() {
-  const navbar = document.getElementById('navbar');
+  const navbar    = document.getElementById('navbar');
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('nav-links');
 
   // Scrolled class
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
   });
 
+  // Hamburger toggle
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+    document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+  });
+
+  // Close menu when a link is clicked
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navLinks.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
   // Active link on scroll
-  const sections = ['hero', 'about', 'work', 'contact'];
-  const navLinks = {
-    hero: document.getElementById('nav-home'),
-    about: document.getElementById('nav-about'),
-    work: document.getElementById('nav-work'),
+  const sectionIds = ['hero', 'about', 'work', 'contact'];
+  const navMap = {
+    hero:    document.getElementById('nav-home'),
+    about:   document.getElementById('nav-about'),
+    work:    document.getElementById('nav-work'),
     contact: document.getElementById('nav-contact'),
   };
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
-        sections.forEach(s => navLinks[s] && navLinks[s].classList.remove('active'));
+        sectionIds.forEach(s => navMap[s] && navMap[s].classList.remove('active'));
         const id = e.target.id;
-        if (navLinks[id]) navLinks[id].classList.add('active');
+        if (navMap[id]) navMap[id].classList.add('active');
       }
     });
   }, { threshold: 0.3 });
 
-  sections.forEach(id => {
+  sectionIds.forEach(id => {
     const el = document.getElementById(id);
     if (el) observer.observe(el);
   });
@@ -186,8 +204,9 @@ window.addEventListener('scroll', () => {
   scene.add(ring);
 
   // ── Background Starfield ──
+  const isMobile = window.innerWidth <= 768;
   const starGeo = new THREE.BufferGeometry();
-  const starCount = 2500;
+  const starCount = isMobile ? 800 : 2500; // Fewer stars on mobile for performance
   const starPos = new Float32Array(starCount * 3);
   for (let i = 0; i < starCount * 3; i++) {
     starPos[i] = (Math.random() - 0.5) * 50;
@@ -418,19 +437,21 @@ gsap.to('.hero-content', {
     ioReveal.observe(item);
   });
 
-  // ── 3D Tilt on hover ──
-  document.querySelectorAll('.g-item').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const r    = card.getBoundingClientRect();
-      const cx   = (e.clientX - r.left) / r.width  - 0.5;
-      const cy   = (e.clientY - r.top)  / r.height - 0.5;
-      card.style.transform =
-        `perspective(1000px) rotateY(${cx * 14}deg) rotateX(${-cy * 10}deg) scale(1.02)`;
+  // ── 3D Tilt on hover (desktop only) ──
+  if (window.innerWidth > 768) {
+    document.querySelectorAll('.g-item').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r    = card.getBoundingClientRect();
+        const cx   = (e.clientX - r.left) / r.width  - 0.5;
+        const cy   = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform =
+          `perspective(1000px) rotateY(${cx * 14}deg) rotateX(${-cy * 10}deg) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)';
+      });
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1)';
-    });
-  });
+  }
 
   // ── Gallery Filter ──
   document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -506,4 +527,16 @@ gsap.to('.hero-content', {
     if (e.key === 'ArrowLeft') openLb(current - 1);
     if (e.key === 'ArrowRight') openLb(current + 1);
   });
+
+  // ── Swipe gestures for mobile ──
+  let touchStartX = 0;
+  lb.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) { // Minimum swipe distance
+      dx < 0 ? openLb(current + 1) : openLb(current - 1);
+    }
+  }, { passive: true });
 })();
